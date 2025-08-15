@@ -31,7 +31,7 @@ for _ in range(1000):
     ativo = random.choice(ativos)
     novos_registros.append({
         "Tipo do Ativo": ativo,
-        "Data de criação": random_date(datetime(2023, 1, 1), datetime(2025, 12, 31)).strftime("%d/%m/%Y"),
+        "Data de criação": random_date(datetime(2025, 1, 1), datetime(2027, 12, 31)).strftime("%d/%m/%Y"),
         "Id do Ativo": str(uuid.uuid4()),
         "Número do Ativo": "".join(random.choices("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", k=6)),
         "Código de Interop": "".join(random.choices("abcdefghijklmnopqrstuvwxyz", k=6)),
@@ -45,7 +45,7 @@ append_to_csv("registro.csv", novos_registros)
 novos_saldos = []
 for _ in range(1000):
     novos_saldos.append({
-        "Data": random_date(datetime(2024, 5, 1), datetime(2024, 5, 30)).strftime("%d/%m/%Y"),
+        "Data": random_date(datetime(2024, 5, 1), datetime(2027, 5, 30)).strftime("%d/%m/%Y"),
         "Quantidade CCB": random.randint(100, 4000000),
         "Saldo devedor do dia": round(random.uniform(100000, 13000000), 2)
     })
@@ -71,7 +71,7 @@ novos_unicidade_ccb = []
 for _ in range(1000):
     novos_unicidade_ccb.append({
         "Tipo de Ativo": "CCB",
-        "Data da consulta": random_date(datetime(2024, 1, 1), datetime(2026, 12, 31)).strftime("%d/%m/%Y"),
+        "Data da consulta": random_date(datetime(2025, 1, 1), datetime(2027, 12, 31)).strftime("%d/%m/%Y"),
         "Status da consulta": random.choice(["comprometido", "não comprometido"]),
         "IPOC": "".join(random.choices("0123456789", k=24))
     })
